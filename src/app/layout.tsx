@@ -3,7 +3,7 @@ import './globals.css';
 import { Toaster } from '@/components/ui/toaster';
 import { SidebarProvider, Sidebar, SidebarHeader, SidebarContent, SidebarMenu, SidebarMenuItem, SidebarMenuButton, SidebarInset, SidebarTrigger, SidebarFooter, SidebarRail } from '@/components/ui/sidebar';
 import Link from 'next/link';
-import { MessageSquare, Plus, Settings } from 'lucide-react';
+import { MessageSquare, Plus, User, Share2, CreditCard } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import Logo from '@/components/logo';
@@ -45,9 +45,32 @@ export default function RootLayout({
               </div>
               <SidebarMenu className="p-2">
                 <SidebarMenuItem>
-                  <SidebarMenuButton tooltip="Chat History">
-                    <MessageSquare /><span>Sample Chat</span>
-                  </SidebarMenuButton>
+                  <Link href="/">
+                    <SidebarMenuButton tooltip="Q&A">
+                      <MessageSquare /><span>Q&A</span>
+                    </SidebarMenuButton>
+                  </Link>
+                </SidebarMenuItem>
+                 <SidebarMenuItem>
+                  <Link href="/profile">
+                    <SidebarMenuButton tooltip="Profile">
+                      <User /><span>Profile</span>
+                    </SidebarMenuButton>
+                  </Link>
+                </SidebarMenuItem>
+                 <SidebarMenuItem>
+                  <Link href="/sharing">
+                    <SidebarMenuButton tooltip="Share Q&A">
+                      <Share2 /><span>Share Q&A</span>
+                    </SidebarMenuButton>
+                  </Link>
+                </SidebarMenuItem>
+                 <SidebarMenuItem>
+                  <Link href="/pricing">
+                    <SidebarMenuButton tooltip="Subscription">
+                      <CreditCard /><span>Subscription</span>
+                    </SidebarMenuButton>
+                  </Link>
                 </SidebarMenuItem>
               </SidebarMenu>
             </SidebarContent>
