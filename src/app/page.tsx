@@ -1,84 +1,58 @@
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { BookOpen, ClipboardCheck, Users, FileText, ArrowRight } from "lucide-react";
+import { BookOpen, ClipboardCheck, Users, FileText, ArrowRight, Lightbulb } from "lucide-react";
 import Link from "next/link";
+import Logo from "@/components/logo";
 
 export default function DashboardPage() {
+  const features = [
+    {
+      title: "AI Study Plan",
+      description: "Generate a personalized study plan from your syllabus.",
+      href: "/study-plan",
+      icon: <BookOpen className="h-5 w-5" />,
+    },
+    {
+      title: "Predictive Quizzes",
+      description: "Take a quiz tailored to your weak spots.",
+      href: "/quiz",
+      icon: <ClipboardCheck className="h-5 w-5" />,
+    },
+    {
+      title: "Study Rooms",
+      description: "Collaborate with classmates in virtual study rooms.",
+      href: "/study-rooms",
+      icon: <Users className="h-5 w-5" />,
+    },
+    {
+      title: "Assignment Helper",
+      description: "Break down complex assignments into manageable tasks.",
+      href: "/assignments",
+      icon: <FileText className="h-5 w-5" />,
+    },
+  ];
+
   return (
-    <div className="flex flex-col gap-8">
-      <div>
-        <h1 className="text-3xl lg:text-4xl font-bold font-headline text-foreground">Welcome Back, Student!</h1>
-        <p className="text-muted-foreground mt-1">Here's your personalized learning dashboard for today.</p>
+    <div className="flex flex-col h-[calc(100vh-8rem)]">
+      <div className="flex-1 flex flex-col items-center justify-center text-center">
+        <div className="flex items-center gap-4 mb-6">
+          <Logo />
+          <h1 className="text-5xl font-bold font-headline text-foreground">SynergyEd</h1>
+        </div>
+        <p className="text-2xl text-muted-foreground">Hello! How can I help you today?</p>
       </div>
 
-      <div className="grid gap-6 md:grid-cols-2">
-        <Card className="hover:shadow-lg transition-shadow duration-300 border-border/50">
-          <CardHeader>
-            <div className="flex items-center gap-4">
-              <div className="bg-primary/10 p-3 rounded-lg">
-                <BookOpen className="h-6 w-6 text-primary" />
-              </div>
-              <CardTitle className="font-headline">AI Study Plan</CardTitle>
-            </div>
-          </CardHeader>
-          <CardContent>
-            <p className="text-muted-foreground">Upload your syllabus and let our AI create a personalized study plan to guide your learning journey.</p>
-            <Button asChild className="mt-4">
-              <Link href="/study-plan">Get Started <ArrowRight className="ml-2 h-4 w-4" /></Link>
-            </Button>
-          </CardContent>
-        </Card>
-
-        <Card className="hover:shadow-lg transition-shadow duration-300 border-border/50">
-          <CardHeader>
-            <div className="flex items-center gap-4">
-              <div className="bg-primary/10 p-3 rounded-lg">
-                <ClipboardCheck className="h-6 w-6 text-primary" />
-              </div>
-              <CardTitle className="font-headline">Predictive Quizzes</CardTitle>
-            </div>
-          </CardHeader>
-          <CardContent>
-            <p className="text-muted-foreground">Take customized quizzes based on your performance to reinforce your knowledge and tackle weak spots.</p>
-            <Button asChild className="mt-4">
-              <Link href="/quiz">Take a Quiz <ArrowRight className="ml-2 h-4 w-4" /></Link>
-            </Button>
-          </CardContent>
-        </Card>
-
-        <Card className="hover:shadow-lg transition-shadow duration-300 border-border/50">
-          <CardHeader>
-            <div className="flex items-center gap-4">
-              <div className="bg-primary/10 p-3 rounded-lg">
-                <Users className="h-6 w-6 text-primary" />
-              </div>
-              <CardTitle className="font-headline">Study Rooms</CardTitle>
-            </div>
-          </CardHeader>
-          <CardContent>
-            <p className="text-muted-foreground">Collaborate with classmates in virtual study rooms. Share notes, ask questions, and learn together.</p>
-            <Button asChild className="mt-4" variant="secondary">
-              <Link href="/study-rooms">Join a Room <ArrowRight className="ml-2 h-4 w-4" /></Link>
-            </Button>
-          </CardContent>
-        </Card>
-
-        <Card className="hover:shadow-lg transition-shadow duration-300 border-border/50">
-          <CardHeader>
-            <div className="flex items-center gap-4">
-              <div className="bg-primary/10 p-3 rounded-lg">
-                <FileText className="h-6 w-6 text-primary" />
-              </div>
-              <CardTitle className="font-headline">Assignment Helper</CardTitle>
-            </div>
-          </CardHeader>
-          <CardContent>
-            <p className="text-muted-foreground">Break down complex assignments into manageable tasks and track your progress to stay on top of deadlines.</p>
-            <Button asChild className="mt-4" variant="secondary">
-              <Link href="/assignments">Get Help <ArrowRight className="ml-2 h-4 w-4" /></Link>
-            </Button>
-          </CardContent>
-        </Card>
+      <div className="flex-none pb-8">
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4">
+          {features.map((feature) => (
+            <Link href={feature.href} key={feature.title} legacyBehavior>
+              <a className="block p-4 rounded-lg border bg-card text-card-foreground hover:bg-secondary/50 transition-colors hover:shadow-lg">
+                <p className="font-semibold text-sm mb-1">{feature.title}</p>
+                <p className="text-xs text-muted-foreground">{feature.description}</p>
+              </a>
+            </Link>
+          ))}
+        </div>
       </div>
     </div>
   )
