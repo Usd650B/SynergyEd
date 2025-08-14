@@ -1,7 +1,7 @@
 
 'use client';
 
-import { useState, useRef } from 'react';
+import { useState, useRef, useEffect } from 'react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
@@ -9,14 +9,21 @@ import { Label } from '@/components/ui/label';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Camera } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
+import { useProfile } from '@/context/ProfileContext';
 
 export default function ProfilePage() {
-  const [username, setUsername] = useState('Student');
-  const [email] = useState('student@synergy.ed');
-  const [avatarPreview, setAvatarPreview] = useState<string | null>('https://placehold.co/128x128.png');
+  const { profile, updateProfile } = useProfile();
+  const [username, setUsername] = useState(profile.username);
+  const [avatarPreview, setAvatarPreview] = useState<string | null>(profile.avatar);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   const { toast } = useToast();
+
+  useEffect(() => {
+    setUsername(profile.username);
+    setAvatarPreview(profile.avatar);
+  }, [profile]);
+
 
   const handleAvatarChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -30,7 +37,10 @@ export default function ProfilePage() {
   };
 
   const handleSaveChanges = () => {
-    // In a real application, you would handle file upload and data saving here.
+    updateProfile({
+        username,
+        avatar: avatarPreview,
+    });
     toast({
       title: 'Profile Updated',
       description: 'Your changes have been saved successfully.',
@@ -69,7 +79,7 @@ export default function ProfilePage() {
             </div>
             <div className="grid gap-1 text-center sm:text-left">
               <h2 className="text-2xl font-semibold">{username}</h2>
-              <p className="text-sm text-muted-foreground">{email}</p>
+              <p className="text-sm text-muted-foreground">{profile.email}</p>
             </div>
           </div>
 
@@ -84,7 +94,7 @@ export default function ProfilePage() {
             </div>
             <div className="grid gap-2">
               <Label htmlFor="email">Email</Label>
-              <Input id="email" type="email" value={email} readOnly disabled />
+              <Input id="email" type="email" value={profile.email} readOnly disabled />
             </div>
           </div>
           

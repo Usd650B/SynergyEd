@@ -13,6 +13,7 @@ import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import Logo from '@/components/logo';
 import { ChatHistoryProvider, useChatHistory } from '@/context/ChatHistoryContext';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
+import { ProfileProvider, useProfile } from '@/context/ProfileContext';
 
 function HistoryItems() {
   const { history, deleteHistory } = useChatHistory();
@@ -43,6 +44,41 @@ function HistoryItems() {
       )}
     </SidebarMenu>
   );
+}
+
+function UserProfileDropdown() {
+  const { profile } = useProfile();
+
+  return (
+    <DropdownMenu>
+      <DropdownMenuTrigger asChild>
+          <Button variant="ghost" className="flex items-center gap-2">
+            <Avatar className="h-8 w-8">
+              <AvatarImage src={profile.avatar || 'https://placehold.co/40x40.png'} alt="User" data-ai-hint="profile picture" />
+              <AvatarFallback>{profile.username.charAt(0)}</AvatarFallback>
+            </Avatar>
+            <div className="flex flex-col items-start">
+              <span className="text-sm font-semibold">{profile.username}</span>
+              <span className="text-xs text-muted-foreground">{profile.email}</span>
+            </div>
+        </Button>
+      </DropdownMenuTrigger>
+      <DropdownMenuContent align="end">
+        <DropdownMenuLabel>My Account</DropdownMenuLabel>
+        <DropdownMenuSeparator />
+        <DropdownMenuItem asChild>
+          <Link href="/profile">Profile</Link>
+        </DropdownMenuItem>
+        <DropdownMenuItem asChild>
+          <Link href="/pricing">Billing</Link>
+        </DropdownMenuItem>
+        <DropdownMenuSeparator />
+          <DropdownMenuItem>
+          Log out
+        </DropdownMenuItem>
+      </DropdownMenuContent>
+    </DropdownMenu>
+  )
 }
 
 function AppLayout({
@@ -166,34 +202,7 @@ function AppLayout({
                 <h1 className="text-xl font-headline font-bold text-foreground">SynergyEd</h1>
               </div>
               <div className="ml-auto">
-                <DropdownMenu>
-                  <DropdownMenuTrigger asChild>
-                     <Button variant="ghost" className="flex items-center gap-2">
-                        <Avatar className="h-8 w-8">
-                          <AvatarImage src="https://placehold.co/40x40.png" alt="User" data-ai-hint="profile picture" />
-                          <AvatarFallback>S</AvatarFallback>
-                        </Avatar>
-                        <div className="flex flex-col items-start">
-                          <span className="text-sm font-semibold">Student</span>
-                          <span className="text-xs text-muted-foreground">student@synergy.ed</span>
-                        </div>
-                    </Button>
-                  </DropdownMenuTrigger>
-                  <DropdownMenuContent align="end">
-                    <DropdownMenuLabel>My Account</DropdownMenuLabel>
-                    <DropdownMenuSeparator />
-                    <DropdownMenuItem asChild>
-                      <Link href="/profile">Profile</Link>
-                    </DropdownMenuItem>
-                    <DropdownMenuItem asChild>
-                      <Link href="/pricing">Billing</Link>
-                    </DropdownMenuItem>
-                    <DropdownMenuSeparator />
-                     <DropdownMenuItem>
-                      Log out
-                    </DropdownMenuItem>
-                  </DropdownMenuContent>
-                </DropdownMenu>
+                <UserProfileDropdown />
               </div>
             </header>
             <main className="h-[calc(100vh-4rem)]">
@@ -215,7 +224,9 @@ export default function RootLayout({
 }>) {
   return (
     <ChatHistoryProvider>
-      <AppLayout>{children}</AppLayout>
+      <ProfileProvider>
+        <AppLayout>{children}</AppLayout>
+      </ProfileProvider>
     </ChatHistoryProvider>
   );
 }
