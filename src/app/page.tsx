@@ -4,11 +4,12 @@
 import { useState, useRef } from 'react';
 import { answerQuestion, AnswerQuestionOutput } from '@/ai/flows/q-and-a';
 import { Card, CardContent } from "@/components/ui/card";
-import { ArrowUp, Paperclip, Loader2, User, Bot, Sparkles } from "lucide-react";
+import { ArrowUp, Paperclip, Loader2, User, Bot, Sparkles, Share2 } from "lucide-react";
 import Logo from "@/components/logo";
 import { Button } from "@/components/ui/button";
 import { Textarea } from '@/components/ui/textarea';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
+import Link from 'next/link';
 
 type Message = {
   role: 'user' | 'assistant';
@@ -52,7 +53,11 @@ export default function DashboardPage() {
       return;
     }
     
-    const userMessage: Message = { role: 'user', content: query };
+    let userMessage: Message = { role: 'user', content: query };
+    if(file){
+        userMessage = { role: 'user', content: `Based on the file ${file.name}, ${query}` };
+    }
+
     setState(prev => ({ ...prev, messages: [...prev.messages, userMessage] }));
 
     let fileContent: string | undefined;
@@ -63,7 +68,7 @@ export default function DashboardPage() {
     try {
       const result = await answerQuestion({ query, fileContent });
       const assistantMessage: Message = { role: 'assistant', content: result.answer };
-      setState(prev => ({ ...prev, messages: [...prev.messages, userMessage, assistantMessage], pending: false }));
+      setState(prev => ({ ...prev, messages: [...prev.messages, assistantMessage], pending: false }));
     } catch (e: any) {
       setState(prev => ({ ...prev, error: e.message || 'An unexpected error occurred.', pending: false }));
     } finally {
@@ -84,9 +89,46 @@ export default function DashboardPage() {
               <h1 className="text-5xl font-bold font-headline text-foreground">SynergyEd</h1>
             </div>
             <p className="text-2xl text-muted-foreground">Hello! How can I help you today?</p>
+             <div className="mt-12 grid grid-cols-1 md:grid-cols-3 gap-4 max-w-4xl">
+              <Card>
+                <CardContent className="p-4">
+                  <h3 className="text-lg font-semibold mb-2">Q&A</h3>
+                  <p className="text-sm text-muted-foreground">Ask any question and get answers.</p>
+                </CardContent>
+              </Card>
+              <Card>
+                <CardContent className="p-4">
+                  <h3 className="text-lg font-semibold mb-2">Explain</h3>
+                  <p className="text-sm text-muted-foreground">Get deep or normal explanations.</p>
+                </CardContent>
+              </Card>
+              <Card>
+                <CardContent className="p-4">
+                  <h3 className="text-lg font-semibold mb-2">PDF Upload</h3>
+                  <p className="text-sm text-muted-foreground">Get answers from your documents.</p>
+                </CardContent>
+              </Card>
+            </div>
+             <div className="mt-16 text-center">
+              <h2 className="text-lg font-semibold text-foreground mb-4">Powered by trusted companies</h2>
+              <div className="flex justify-center items-center gap-8 grayscale opacity-70">
+                <p className="text-2xl font-bold">Firebase</p>
+                <p className="text-2xl font-bold">Gemini</p>
+              </div>
+            </div>
           </div>
         ) : (
           <div className="space-y-6">
+             {state.messages.length > 0 && (
+                 <div className="text-right">
+                    <Button variant="outline" asChild>
+                        <Link href="/sharing">
+                            <Share2 className="mr-2" />
+                            Share Discussion
+                        </Link>
+                    </Button>
+                 </div>
+             )}
             {state.messages.map((message, index) => (
               <div key={index} className={`flex items-start gap-4 ${message.role === 'user' ? 'justify-end' : ''}`}>
                  {message.role === 'assistant' && (
