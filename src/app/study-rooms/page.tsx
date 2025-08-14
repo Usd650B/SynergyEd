@@ -3,7 +3,7 @@
 
 import { useState, useRef } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { ArrowUp, Paperclip, Send, User } from "lucide-react";
+import { ArrowUp, Paperclip } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from '@/components/ui/input';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
@@ -95,7 +95,7 @@ export default function StudyRoomsPage() {
                         className="flex-1"
                     />
                     <Button type="submit" size="icon">
-                        <Send className="h-5 w-5" />
+                        <ArrowUp className="h-5 w-5" />
                     </Button>
                 </form>
             </div>

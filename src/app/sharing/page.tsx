@@ -6,14 +6,23 @@ import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle }
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Separator } from "@/components/ui/separator";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { AtSign, Copy, Link as LinkIcon, Plus, Send, Users } from "lucide-react";
+import { AtSign, Copy, Users } from "lucide-react";
 import { useState } from "react";
+import { useToast } from "@/hooks/use-toast";
 
 
 export default function SharingPage() {
     const [invitedCount, setInvitedCount] = useState(0);
+    const [email, setEmail] = useState('');
     const discussionLink = "https://synergyed.app/chat/a1b2c3d4";
+    const { toast } = useToast();
+
+    const handleCopyLink = () => {
+        navigator.clipboard.writeText(discussionLink);
+        toast({
+            description: "Link copied to clipboard!",
+        });
+    }
 
   return (
     <div className="flex justify-center items-center h-full p-4">
@@ -34,17 +43,15 @@ export default function SharingPage() {
                 <Label htmlFor="invite-link">Shareable Link</Label>
                 <div className="flex gap-2 mt-2">
                     <Input id="invite-link" readOnly value={discussionLink} />
-                    <Button variant="outline" size="icon" onClick={() => navigator.clipboard.writeText(discussionLink)}>
+                    <Button variant="outline" size="icon" onClick={handleCopyLink}>
                         <Copy className="h-4 w-4" />
                     </Button>
                 </div>
             </div>
 
-            <div className="relative">
-              <Separator />
-              <div className="absolute inset-0 flex items-center">
-                <span className="bg-card px-2 text-muted-foreground text-sm">OR</span>
-              </div>
+            <div className="relative flex justify-center">
+              <Separator className="absolute inset-y-1/2"/>
+              <span className="bg-card px-2 text-muted-foreground text-sm z-10">OR</span>
             </div>
 
             <div>
@@ -52,10 +59,9 @@ export default function SharingPage() {
                 <div className="flex gap-2 mt-2">
                     <div className="relative flex-grow">
                          <AtSign className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-                        <Input id="invite-email" placeholder="student@example.com" className="pl-10" />
+                        <Input id="invite-email" placeholder="student@example.com" className="pl-10" value={email} onChange={(e) => setEmail(e.target.value)} />
                     </div>
-                    <Button>
-                        <Send className="mr-2 h-4 w-4" />
+                    <Button disabled={!email}>
                         Send Invite
                     </Button>
                 </div>
@@ -70,7 +76,9 @@ export default function SharingPage() {
                 </p>
                 <div className="mt-4 space-y-4">
                     {invitedCount === 0 && (
-                        <p className="text-sm text-muted-foreground text-center py-4">You haven't invited anyone yet.</p>
+                        <div className="text-center text-muted-foreground py-4 border-2 border-dashed rounded-lg">
+                            You haven't invited anyone yet.
+                        </div>
                     ) 
                     // Render real data here
                     }

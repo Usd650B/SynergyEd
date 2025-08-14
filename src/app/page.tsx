@@ -34,7 +34,7 @@ export default function DashboardPage() {
   const [state, setState] = useState<State>(initialState);
   const [file, setFile] = useState<File | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
-  const [copiedMessage, setCopiedMessage] = useState<string | null>(null);
+  const [copiedMessageIndex, setCopiedMessageIndex] = useState<number | null>(null);
   const { toast } = useToast();
   const searchParams = useSearchParams();
 
@@ -54,11 +54,10 @@ export default function DashboardPage() {
     fileInputRef.current?.click();
   };
 
-  const handleCopy = (content: string) => {
+  const handleCopy = (content: string, index: number) => {
     navigator.clipboard.writeText(content).then(() => {
-      toast({
-          description: "Answer copied to clipboard!",
-      });
+      setCopiedMessageIndex(index);
+      setTimeout(() => setCopiedMessageIndex(null), 2000); // Reset after 2 seconds
     });
   };
 
@@ -83,7 +82,12 @@ export default function DashboardPage() {
 
     let fileContent: string | undefined;
     if (file) {
-      fileContent = await file.text();
+      try {
+        fileContent = await file.text();
+      } catch (e) {
+        setState(prev => ({ ...prev, error: 'Could not read the file.', pending: false }));
+        return;
+      }
     }
 
     try {
@@ -97,6 +101,8 @@ export default function DashboardPage() {
         if(fileInputRef.current) {
             fileInputRef.current.value = '';
         }
+        const form = event.target as HTMLFormElement;
+        form.reset();
     }
   }
 
@@ -159,8 +165,8 @@ export default function DashboardPage() {
                     </div>
                     <div className="group relative max-w-lg p-4 rounded-lg bg-secondary">
                         <p className="text-sm whitespace-pre-wrap">{message.content}</p>
-                         <Button variant="ghost" size="icon" className="absolute top-2 right-2 h-6 w-6 opacity-0 group-hover:opacity-100 transition-opacity" onClick={() => handleCopy(message.content)}>
-                            <Copy className="h-4 w-4" />
+                         <Button variant="ghost" size="icon" className="absolute top-2 right-2 h-6 w-6 opacity-0 group-hover:opacity-100 transition-opacity" onClick={() => handleCopy(message.content, index)}>
+                            {copiedMessageIndex === index ? <Check className="h-4 w-4 text-green-500" /> : <Copy className="h-4 w-4" />}
                         </Button>
                     </div>
                    </div>
