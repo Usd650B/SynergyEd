@@ -17,12 +17,7 @@ type ChatMessage = {
 };
 
 export default function StudyRoomsPage() {
-  const [messages, setMessages] = useState<ChatMessage[]>([
-    { user: 'Alex', avatar: 'https://placehold.co/40x40.png?text=A', message: 'Hey everyone! I\'m struggling with this calculus problem. Anyone good with derivatives?', time: '10:30 AM' },
-    { user: 'Brenda', avatar: 'https://placehold.co/40x40.png?text=B', message: 'I can help! Which part is giving you trouble?', time: '10:31 AM' },
-    { user: 'You', avatar: 'https://placehold.co/40x40.png', message: 'It\'s the chain rule. I attached the problem statement.', time: '10:32 AM' },
-     { user: 'Chris', avatar: 'https://placehold.co/40x40.png?text=C', message: 'Ah, the chain rule can be tricky. Let\'s break it down.', time: '10:33 AM' },
-  ]);
+  const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [newMessage, setNewMessage] = useState('');
   const fileInputRef = useRef<HTMLInputElement>(null);
 
@@ -55,7 +50,11 @@ export default function StudyRoomsPage() {
             <CardContent className="flex-1 p-0">
                 <ScrollArea className="h-[calc(100vh-20rem)] p-6">
                     <div className="space-y-6">
-                    {messages.map((msg, index) => (
+                    {messages.length === 0 ? (
+                        <div className="text-center text-muted-foreground py-8">
+                            No messages yet. Start the conversation!
+                        </div>
+                    ) : messages.map((msg, index) => (
                         <div key={index} className={`flex items-start gap-4 ${msg.user === 'You' ? 'flex-row-reverse' : ''}`}>
                         <Avatar>
                             <AvatarImage src={msg.avatar} alt={msg.user} data-ai-hint="person avatar" />
