@@ -27,7 +27,7 @@ export default function RootLayout({
       </head>
       <body className="font-body antialiased">
         <SidebarProvider>
-          <Sidebar collapsible="icon">
+          <Sidebar collapsible="offcanvas">
             <SidebarHeader className="p-0">
               <div className="flex items-center justify-between p-2">
                 <div className="flex items-center gap-2">
@@ -108,7 +108,7 @@ export default function RootLayout({
           </Sidebar>
           <SidebarInset>
             <header className="sticky top-0 z-10 flex h-16 items-center gap-4 border-b bg-background/80 px-4 backdrop-blur-sm">
-              <SidebarTrigger className="md:hidden" />
+              <SidebarTrigger />
               <div className="flex items-center gap-2">
                  <Logo />
                 <h1 className="text-xl font-headline font-bold text-foreground">SynergyEd</h1>
