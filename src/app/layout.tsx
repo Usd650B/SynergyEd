@@ -1,9 +1,9 @@
 import type { Metadata } from 'next';
 import './globals.css';
 import { Toaster } from '@/components/ui/toaster';
-import { SidebarProvider, Sidebar, SidebarHeader, SidebarContent, SidebarMenu, SidebarMenuItem, SidebarMenuButton, SidebarInset, SidebarTrigger, SidebarFooter, SidebarRail } from '@/components/ui/sidebar';
+import { SidebarProvider, Sidebar, SidebarHeader, SidebarContent, SidebarMenu, SidebarMenuItem, SidebarMenuButton, SidebarInset, SidebarTrigger, SidebarFooter, SidebarRail, SidebarSeparator, SidebarGroup, SidebarGroupLabel, SidebarMenuAction } from '@/components/ui/sidebar';
 import Link from 'next/link';
-import { MessageSquare, Plus, User, Share2, CreditCard, Users, LogIn } from 'lucide-react';
+import { MessageSquare, Plus, User, Share2, CreditCard, Users, LogIn, Trash2, History } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import Logo from '@/components/logo';
@@ -12,6 +12,13 @@ export const metadata: Metadata = {
   title: 'SynergyEd',
   description: 'AI-Powered Proactive Tutoring',
 };
+
+const mockHistory = [
+  { id: 1, title: 'What is calculus?' },
+  { id: 2, title: 'History of World War 2' },
+  { id: 3, title: 'How does photosynthesis work?' },
+];
+
 
 export default function RootLayout({
   children,
@@ -45,6 +52,26 @@ export default function RootLayout({
                   </Link>
                 </Button>
               </div>
+              <SidebarSeparator />
+               <SidebarGroup>
+                <SidebarGroupLabel className="flex items-center gap-2">
+                  <History />
+                  <span>Recent</span>
+                </SidebarGroupLabel>
+                <SidebarMenu>
+                  {mockHistory.map((item) => (
+                    <SidebarMenuItem key={item.id}>
+                      <SidebarMenuButton size="sm" className="h-auto py-1.5 pr-8">
+                        <span className="truncate">{item.title}</span>
+                      </SidebarMenuButton>
+                      <SidebarMenuAction showOnHover>
+                        <Trash2 />
+                      </SidebarMenuAction>
+                    </SidebarMenuItem>
+                  ))}
+                </SidebarMenu>
+              </SidebarGroup>
+               <SidebarSeparator />
               <SidebarMenu className="p-2">
                 <SidebarMenuItem>
                   <Link href="/">

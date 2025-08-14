@@ -4,12 +4,13 @@
 import { useState, useRef } from 'react';
 import { answerQuestion, AnswerQuestionOutput } from '@/ai/flows/q-and-a';
 import { Card, CardContent } from "@/components/ui/card";
-import { ArrowUp, Paperclip, Loader2, User, Bot, Sparkles, Share2 } from "lucide-react";
+import { ArrowUp, Paperclip, Loader2, User, Bot, Sparkles, Share2, Copy, Check } from "lucide-react";
 import Logo from "@/components/logo";
 import { Button } from "@/components/ui/button";
 import { Textarea } from '@/components/ui/textarea';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import Link from 'next/link';
+import { useToast } from '@/hooks/use-toast';
 
 type Message = {
   role: 'user' | 'assistant';
@@ -30,6 +31,8 @@ export default function DashboardPage() {
   });
   const [file, setFile] = useState<File | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
+  const [copiedMessage, setCopiedMessage] = useState<string | null>(null);
+  const { toast } = useToast();
 
   const handleFileChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     if (event.target.files) {
@@ -39,6 +42,14 @@ export default function DashboardPage() {
 
   const handleIconClick = () => {
     fileInputRef.current?.click();
+  };
+
+  const handleCopy = (content: string) => {
+    navigator.clipboard.writeText(content).then(() => {
+      toast({
+          description: "Answer copied to clipboard!",
+      });
+    });
   };
 
   async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
@@ -132,17 +143,27 @@ export default function DashboardPage() {
             {state.messages.map((message, index) => (
               <div key={index} className={`flex items-start gap-4 ${message.role === 'user' ? 'justify-end' : ''}`}>
                  {message.role === 'assistant' && (
-                  <div className="w-8 h-8 rounded-full bg-primary text-primary-foreground flex items-center justify-center">
-                    <Bot size={20} />
-                  </div>
+                   <div className="flex items-start gap-4 w-full">
+                    <div className="w-8 h-8 rounded-full bg-primary text-primary-foreground flex items-center justify-center shrink-0">
+                        <Bot size={20} />
+                    </div>
+                    <div className="group relative max-w-lg p-4 rounded-lg bg-secondary">
+                        <p className="text-sm whitespace-pre-wrap">{message.content}</p>
+                         <Button variant="ghost" size="icon" className="absolute top-2 right-2 h-6 w-6 opacity-0 group-hover:opacity-100 transition-opacity" onClick={() => handleCopy(message.content)}>
+                            <Copy className="h-4 w-4" />
+                        </Button>
+                    </div>
+                   </div>
                  )}
-                <div className={`max-w-lg p-4 rounded-lg ${message.role === 'user' ? 'bg-primary text-primary-foreground' : 'bg-secondary'}`}>
-                  <p className="text-sm whitespace-pre-wrap">{message.content}</p>
-                </div>
                  {message.role === 'user' && (
+                   <>
+                    <div className={`max-w-lg p-4 rounded-lg ${message.role === 'user' ? 'bg-primary text-primary-foreground' : 'bg-secondary'}`}>
+                      <p className="text-sm whitespace-pre-wrap">{message.content}</p>
+                    </div>
                    <div className="w-8 h-8 rounded-full bg-muted text-muted-foreground flex items-center justify-center">
                     <User size={20} />
                   </div>
+                  </>
                  )}
               </div>
             ))}
