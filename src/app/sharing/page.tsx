@@ -10,13 +10,6 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { AtSign, Copy, Link as LinkIcon, Plus, Send, Users } from "lucide-react";
 import { useState } from "react";
 
-// This would come from your backend in a real application
-const invitedUsers = [
-    { name: 'Alex', email: 'alex@example.com', avatar: 'https://placehold.co/40x40.png?text=A' },
-    { name: 'Brenda', email: 'brenda@example.com', avatar: 'https://placehold.co/40x40.png?text=B' },
-    { name: 'Chris', email: 'chris@example.com', avatar: 'https://placehold.co/40x40.png?text=C' },
-];
-
 
 export default function SharingPage() {
     const [invitedCount, setInvitedCount] = useState(0);
@@ -76,25 +69,11 @@ export default function SharingPage() {
                     You can invite {5 - invitedCount} more people. <Button variant="link" className="p-0 h-auto" asChild><a href="/pricing">Upgrade</a></Button> for more slots.
                 </p>
                 <div className="mt-4 space-y-4">
-                    {invitedCount === 0 ? (
+                    {invitedCount === 0 && (
                         <p className="text-sm text-muted-foreground text-center py-4">You haven't invited anyone yet.</p>
-                    ) : (
-                        invitedUsers.slice(0, invitedCount).map(user => (
-                            <div key={user.email} className="flex items-center justify-between">
-                                <div className="flex items-center gap-3">
-                                    <Avatar>
-                                        <AvatarImage src={user.avatar} alt={user.name} data-ai-hint="person avatar" />
-                                        <AvatarFallback>{user.name.charAt(0)}</AvatarFallback>
-                                    </Avatar>
-                                    <div>
-                                        <p className="font-semibold">{user.name}</p>
-                                        <p className="text-sm text-muted-foreground">{user.email}</p>
-                                    </div>
-                                </div>
-                                <Button variant="outline" size="sm">Remove</Button>
-                            </div>
-                        ))
-                    )}
+                    ) 
+                    // Render real data here
+                    }
                 </div>
             </div>
             

@@ -3,20 +3,18 @@ import './globals.css';
 import { Toaster } from '@/components/ui/toaster';
 import { SidebarProvider, Sidebar, SidebarHeader, SidebarContent, SidebarMenu, SidebarMenuItem, SidebarMenuButton, SidebarInset, SidebarTrigger, SidebarFooter, SidebarRail, SidebarSeparator, SidebarGroup, SidebarGroupLabel, SidebarMenuAction } from '@/components/ui/sidebar';
 import Link from 'next/link';
-import { MessageSquare, Plus, User, Share2, CreditCard, Users, LogIn, Trash2, History } from 'lucide-react';
+import { MessageSquare, Plus, User, Share2, CreditCard, Users, LogIn, Trash2, History, PenSquare, BookOpen, LayoutDashboard } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import Logo from '@/components/logo';
 
-export const metadata: Metadata = {
+export const metadata = {
   title: 'SynergyEd',
   description: 'AI-Powered Proactive Tutoring',
 };
 
-const mockHistory = [
-  { id: 1, title: 'What is calculus?' },
-  { id: 2, title: 'History of World War 2' },
-  { id: 3, title: 'How does photosynthesis work?' },
+const mockHistory: { id: number, title: string }[] = [
+  // Mock data removed, will be replaced with real data
 ];
 
 
@@ -59,7 +57,7 @@ export default function RootLayout({
                   <span>Recent</span>
                 </SidebarGroupLabel>
                 <SidebarMenu>
-                  {mockHistory.map((item) => (
+                  {mockHistory.length > 0 ? mockHistory.map((item) => (
                     <SidebarMenuItem key={item.id}>
                       <SidebarMenuButton size="sm" className="h-auto py-1.5 pr-8">
                         <span className="truncate">{item.title}</span>
@@ -68,15 +66,38 @@ export default function RootLayout({
                         <Trash2 />
                       </SidebarMenuAction>
                     </SidebarMenuItem>
-                  ))}
+                  )) : (
+                    <div className="p-2 text-sm text-muted-foreground">No recent chats</div>
+                  )}
                 </SidebarMenu>
               </SidebarGroup>
                <SidebarSeparator />
               <SidebarMenu className="p-2">
-                <SidebarMenuItem>
+                 <SidebarMenuItem>
                   <Link href="/">
                     <SidebarMenuButton tooltip="Q&A">
                       <MessageSquare /><span>Q&A</span>
+                    </SidebarMenuButton>
+                  </Link>
+                </SidebarMenuItem>
+                 <SidebarMenuItem>
+                  <Link href="/quiz">
+                    <SidebarMenuButton tooltip="Predictive Quizzes">
+                      <PenSquare /><span>Predictive Quizzes</span>
+                    </SidebarMenuButton>
+                  </Link>
+                </SidebarMenuItem>
+                <SidebarMenuItem>
+                  <Link href="/assignments">
+                    <SidebarMenuButton tooltip="Assignment Helper">
+                      <LayoutDashboard /><span>Assignment Helper</span>
+                    </SidebarMenuButton>
+                  </Link>
+                </SidebarMenuItem>
+                 <SidebarMenuItem>
+                  <Link href="/study-plan">
+                    <SidebarMenuButton tooltip="AI Study Plan">
+                      <BookOpen /><span>AI Study Plan</span>
                     </SidebarMenuButton>
                   </Link>
                 </SidebarMenuItem>
