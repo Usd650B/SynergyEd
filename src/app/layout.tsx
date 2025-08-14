@@ -38,9 +38,11 @@ export default function RootLayout({
             </SidebarHeader>
             <SidebarContent>
               <div className="p-2">
-                <Button className="w-full">
-                  <Plus className="mr-2 h-4 w-4" />
-                  New Chat
+                <Button className="w-full" asChild>
+                  <Link href="/">
+                    <Plus className="mr-2 h-4 w-4" />
+                    New Chat
+                  </Link>
                 </Button>
               </div>
               <SidebarMenu className="p-2">
