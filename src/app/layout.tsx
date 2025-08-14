@@ -44,7 +44,7 @@ export default function RootLayout({
             <SidebarContent>
               <div className="p-2">
                 <Button className="w-full" asChild>
-                  <Link href="/">
+                  <Link href="/?new=true">
                     <Plus className="mr-2 h-4 w-4" />
                     New Chat
                   </Link>

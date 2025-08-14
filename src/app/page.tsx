@@ -1,7 +1,8 @@
 
 'use client';
 
-import { useState, useRef } from 'react';
+import { useState, useRef, useEffect } from 'react';
+import { useSearchParams } from 'next/navigation';
 import { answerQuestion, AnswerQuestionOutput } from '@/ai/flows/q-and-a';
 import { Card, CardContent } from "@/components/ui/card";
 import { ArrowUp, Paperclip, Loader2, User, Bot, Sparkles, Share2, Copy, Check } from "lucide-react";
@@ -23,16 +24,25 @@ type State = {
   pending: boolean;
 };
 
-export default function DashboardPage() {
-  const [state, setState] = useState<State>({
+const initialState: State = {
     messages: [],
     error: null,
     pending: false,
-  });
+};
+
+export default function DashboardPage() {
+  const [state, setState] = useState<State>(initialState);
   const [file, setFile] = useState<File | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
   const [copiedMessage, setCopiedMessage] = useState<string | null>(null);
   const { toast } = useToast();
+  const searchParams = useSearchParams();
+
+  useEffect(() => {
+    if (searchParams.has('new')) {
+        setState(initialState);
+    }
+  }, [searchParams]);
 
   const handleFileChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     if (event.target.files) {
