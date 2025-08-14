@@ -69,13 +69,11 @@ export default function DashboardPage() {
       <div className="flex-none pb-8">
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4">
           {features.map((feature) => (
-            <Link href={feature.href} key={feature.title} legacyBehavior>
-              <a className="block p-4 rounded-lg border bg-card text-card-foreground hover:bg-secondary/50 transition-colors hover:shadow-lg">
-                <div className="flex items-center gap-3">
-                  {feature.icon}
-                  <p className="font-semibold text-sm">{feature.title}</p>
-                </div>
-              </a>
+            <Link href={feature.href} key={feature.title} className="block p-4 rounded-lg border bg-card text-card-foreground hover:bg-secondary/50 transition-colors hover:shadow-lg">
+              <div className="flex items-center gap-3">
+                {feature.icon}
+                <p className="font-semibold text-sm">{feature.title}</p>
+              </div>
             </Link>
           ))}
         </div>

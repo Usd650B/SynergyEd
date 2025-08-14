@@ -37,29 +37,29 @@ export default function RootLayout({
             <SidebarContent>
               <SidebarMenu>
                 <SidebarMenuItem>
-                  <Link href="/" legacyBehavior passHref>
-                    <SidebarMenuButton tooltip="Dashboard"><Home /><span>Dashboard</span></SidebarMenuButton>
-                  </Link>
+                  <SidebarMenuButton asChild tooltip="Dashboard">
+                    <Link href="/"><Home /><span>Dashboard</span></Link>
+                  </SidebarMenuButton>
                 </SidebarMenuItem>
                 <SidebarMenuItem>
-                  <Link href="/study-plan" legacyBehavior passHref>
-                    <SidebarMenuButton tooltip="Study Plan"><BookOpen /><span>AI Study Plan</span></SidebarMenuButton>
-                  </Link>
+                  <SidebarMenuButton asChild tooltip="Study Plan">
+                    <Link href="/study-plan"><BookOpen /><span>AI Study Plan</span></Link>
+                  </SidebarMenuButton>
                 </SidebarMenuItem>
                 <SidebarMenuItem>
-                  <Link href="/quiz" legacyBehavior passHref>
-                    <SidebarMenuButton tooltip="Quiz"><ClipboardCheck /><span>Predictive Quizzes</span></SidebarMenuButton>
-                  </Link>
+                  <SidebarMenuButton asChild tooltip="Quiz">
+                    <Link href="/quiz"><ClipboardCheck /><span>Predictive Quizzes</span></Link>
+                  </SidebarMenuButton>
                 </SidebarMenuItem>
                 <SidebarMenuItem>
-                   <Link href="/study-rooms" legacyBehavior passHref>
-                    <SidebarMenuButton tooltip="Study Rooms"><Users /><span>Study Rooms</span></SidebarMenuButton>
-                  </Link>
+                   <SidebarMenuButton asChild tooltip="Study Rooms">
+                    <Link href="/study-rooms"><Users /><span>Study Rooms</span></Link>
+                  </SidebarMenuButton>
                 </SidebarMenuItem>
                 <SidebarMenuItem>
-                  <Link href="/assignments" legacyBehavior passHref>
-                    <SidebarMenuButton tooltip="Assignments"><FileText /><span>Assignments</span></SidebarMenuButton>
-                  </Link>
+                  <SidebarMenuButton asChild tooltip="Assignments">
+                    <Link href="/assignments"><FileText /><span>Assignments</span></Link>
+                  </SidebarMenuButton>
                 </SidebarMenuItem>
               </SidebarMenu>
             </SidebarContent>
