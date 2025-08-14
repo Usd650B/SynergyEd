@@ -1,8 +1,27 @@
-import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent } from "@/components/ui/card";
 import { BookOpen, ClipboardCheck, Users, FileText, ArrowRight, Lightbulb } from "lucide-react";
 import Link from "next/link";
 import Logo from "@/components/logo";
+import { Button } from "@/components/ui/button";
+
+const FirebaseLogo = () => (
+  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M12 2L3 6.5V17.5L12 22L21 17.5V6.5L12 2Z" fill="#FFCA28"/>
+    <path d="M12 2L3 6.5V17.5L12 22L21 17.5V6.5L12 2Z" stroke="#FFCA28" strokeWidth="1.5" strokeLinejoin="round"/>
+    <path d="M12 11.5L21 6.5" stroke="#FFA000" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+    <path d="M12 22V11.5L3 6.5" stroke="#FFC107" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+    <path d="M12 11.5L17 14.5L12 17.5L7 14.5L12 11.5Z" fill="#FFA000"/>
+  </svg>
+)
+
+const GeminiLogo = () => (
+ <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M9.5 2C13.09 2 16 4.91 16 8.5C16 12.09 13.09 15 9.5 15C5.91 15 3 12.09 3 8.5C3 4.91 5.91 2 9.5 2Z" stroke="#4285F4" strokeWidth="1.5" strokeMiterlimit="10"/>
+    <path d="M9.5 22C13.09 22 16 19.09 16 15.5C16 11.91 13.09 9 9.5 9C5.91 9 3 11.91 3 15.5C3 19.09 5.91 22 9.5 22Z" stroke="#34A853" strokeWidth="1.5" strokeMiterlimit="10"/>
+    <path d="M19 10H21C21 10.93 20.63 11.78 20 12.4" stroke="#FBBC05" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+    <path d="M21 4H19C19 4.93 19.37 5.78 20 6.4" stroke="#EA4335" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+  </svg>
+)
 
 export default function DashboardPage() {
   const features = [
@@ -32,6 +51,11 @@ export default function DashboardPage() {
     },
   ];
 
+  const partners = [
+    { name: "Firebase", logo: <FirebaseLogo /> },
+    { name: "Gemini", logo: <GeminiLogo /> },
+  ]
+
   return (
     <div className="flex flex-col h-[calc(100vh-8rem)]">
       <div className="flex-1 flex flex-col items-center justify-center text-center">
@@ -47,11 +71,24 @@ export default function DashboardPage() {
           {features.map((feature) => (
             <Link href={feature.href} key={feature.title} legacyBehavior>
               <a className="block p-4 rounded-lg border bg-card text-card-foreground hover:bg-secondary/50 transition-colors hover:shadow-lg">
-                <p className="font-semibold text-sm mb-1">{feature.title}</p>
-                <p className="text-xs text-muted-foreground">{feature.description}</p>
+                <div className="flex items-center gap-3">
+                  {feature.icon}
+                  <p className="font-semibold text-sm">{feature.title}</p>
+                </div>
               </a>
             </Link>
           ))}
+        </div>
+        <div className="mt-12 text-center">
+            <p className="text-sm text-muted-foreground mb-4">Powered by trusted technologies</p>
+            <div className="flex justify-center items-center gap-8">
+                {partners.map(partner => (
+                    <div key={partner.name} className="flex items-center gap-2 text-muted-foreground">
+                        {partner.logo}
+                        <span className="font-medium text-sm">{partner.name}</span>
+                    </div>
+                ))}
+            </div>
         </div>
       </div>
     </div>
