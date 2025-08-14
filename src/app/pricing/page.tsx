@@ -1,9 +1,8 @@
 import { Check, Users, Star } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { Badge } from '@/components/ui/badge';
 
-// Simulate payment logos
 const AirtelMoneyLogo = () => <div className="w-16 h-8 bg-red-600 rounded flex items-center justify-center text-white font-bold">Airtel</div>;
 const MpesaLogo = () => <div className="w-16 h-8 bg-green-500 rounded flex items-center justify-center text-white font-bold">M-Pesa</div>;
 const TigoPesaLogo = () => <div className="w-16 h-8 bg-blue-800 rounded flex items-center justify-center text-white font-bold">Tigo</div>;
@@ -11,15 +10,40 @@ const TigoPesaLogo = () => <div className="w-16 h-8 bg-blue-800 rounded flex ite
 
 export default function PricingPage() {
   return (
-    <div className="flex justify-center items-center h-full p-4">
-      <Tabs defaultValue="discussion" className="w-full max-w-md">
-        <TabsList className="grid w-full grid-cols-2">
-          <TabsTrigger value="subscription">Subscription</TabsTrigger>
-          <TabsTrigger value="discussion">Per Discussion</TabsTrigger>
-        </TabsList>
-        <TabsContent value="subscription">
-          <Card className="w-full text-center shadow-lg">
+    <div className="flex flex-col lg:flex-row gap-8 justify-center items-start h-full p-8 overflow-y-auto">
+        <Card className="w-full max-w-sm text-center shadow-lg">
             <CardHeader>
+              <div className="flex justify-center mb-4">
+                <div className="p-3 bg-primary/10 rounded-full">
+                    <Users className="h-8 w-8 text-primary" />
+                </div>
+              </div>
+              <CardTitle className="text-3xl font-bold font-headline">Freemium</CardTitle>
+              <CardDescription className="text-muted-foreground">Start learning with the basics, completely free.</CardDescription>
+            </CardHeader>
+            <CardContent className="space-y-6">
+                <div className="text-5xl font-bold">
+                    Free
+                </div>
+                <ul className="space-y-3 text-left">
+                    <li className="flex items-center gap-3">
+                        <Check className="h-5 w-5 text-primary" />
+                        <span>5 questions per week</span>
+                    </li>
+                     <li className="flex items-center gap-3">
+                        <Check className="h-5 w-5 text-primary" />
+                        <span>Standard Q&A access</span>
+                    </li>
+                </ul>
+            </CardContent>
+            <CardFooter>
+              <Button className="w-full" size="lg" disabled>Your Current Plan</Button>
+            </CardFooter>
+        </Card>
+        
+        <Card className="w-full max-w-sm text-center shadow-lg border-2 border-primary">
+            <CardHeader>
+              <Badge className="absolute -top-3 right-4">Most Popular</Badge>
               <div className="flex justify-center mb-4">
                 <div className="p-3 bg-primary/10 rounded-full">
                     <Star className="h-8 w-8 text-primary" />
@@ -66,9 +90,8 @@ export default function PricingPage() {
                 <p className="text-xs text-muted-foreground">Payments are processed securely.</p>
             </CardFooter>
           </Card>
-        </TabsContent>
-        <TabsContent value="discussion">
-           <Card className="w-full text-center shadow-lg">
+
+           <Card className="w-full max-w-sm text-center shadow-lg">
             <CardHeader>
               <div className="flex justify-center mb-4">
                 <div className="p-3 bg-primary/10 rounded-full">
@@ -108,8 +131,6 @@ export default function PricingPage() {
                 <p className="text-xs text-muted-foreground">Payments are processed securely.</p>
             </CardFooter>
           </Card>
-        </TabsContent>
-      </Tabs>
     </div>
   );
 }
