@@ -3,7 +3,7 @@ import './globals.css';
 import { Toaster } from '@/components/ui/toaster';
 import { SidebarProvider, Sidebar, SidebarHeader, SidebarContent, SidebarMenu, SidebarMenuItem, SidebarMenuButton, SidebarInset, SidebarTrigger, SidebarFooter, SidebarRail } from '@/components/ui/sidebar';
 import Link from 'next/link';
-import { MessageSquare, Plus, User, Share2, CreditCard } from 'lucide-react';
+import { MessageSquare, Plus, User, Share2, CreditCard, Users } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import Logo from '@/components/logo';
@@ -48,6 +48,13 @@ export default function RootLayout({
                   <Link href="/">
                     <SidebarMenuButton tooltip="Q&A">
                       <MessageSquare /><span>Q&A</span>
+                    </SidebarMenuButton>
+                  </Link>
+                </SidebarMenuItem>
+                <SidebarMenuItem>
+                  <Link href="/study-rooms">
+                    <SidebarMenuButton tooltip="Study Rooms">
+                      <Users /><span>Study Rooms</span>
                     </SidebarMenuButton>
                   </Link>
                 </SidebarMenuItem>
