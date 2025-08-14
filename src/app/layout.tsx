@@ -3,7 +3,7 @@ import './globals.css';
 import { Toaster } from '@/components/ui/toaster';
 import { SidebarProvider, Sidebar, SidebarHeader, SidebarContent, SidebarMenu, SidebarMenuItem, SidebarMenuButton, SidebarInset, SidebarTrigger, SidebarFooter, SidebarRail } from '@/components/ui/sidebar';
 import Link from 'next/link';
-import { MessageSquare, Plus, User, Share2, CreditCard, Users } from 'lucide-react';
+import { MessageSquare, Plus, User, Share2, CreditCard, Users, LogIn } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import Logo from '@/components/logo';
@@ -82,6 +82,15 @@ export default function RootLayout({
               </SidebarMenu>
             </SidebarContent>
             <SidebarFooter>
+               <SidebarMenu className="p-2">
+                 <SidebarMenuItem>
+                  <Link href="/login">
+                    <SidebarMenuButton tooltip="Login">
+                      <LogIn /><span>Login</span>
+                    </SidebarMenuButton>
+                  </Link>
+                </SidebarMenuItem>
+              </SidebarMenu>
               <div className="flex items-center gap-3 p-2 border-t">
                 <Avatar>
                   <AvatarImage src="https://placehold.co/40x40.png" alt="User" data-ai-hint="profile picture" />

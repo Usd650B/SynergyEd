@@ -3,6 +3,12 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 
+// Simulate payment logos
+const AirtelMoneyLogo = () => <div className="w-16 h-8 bg-red-600 rounded flex items-center justify-center text-white font-bold">Airtel</div>;
+const MpesaLogo = () => <div className="w-16 h-8 bg-green-500 rounded flex items-center justify-center text-white font-bold">M-Pesa</div>;
+const TigoPesaLogo = () => <div className="w-16 h-8 bg-blue-800 rounded flex items-center justify-center text-white font-bold">Tigo</div>;
+
+
 export default function PricingPage() {
   return (
     <div className="flex justify-center items-center h-full p-4">
@@ -50,8 +56,14 @@ export default function PricingPage() {
                     </li>
                 </ul>
             </CardContent>
-            <CardFooter>
+            <CardFooter className="flex-col gap-4">
               <Button className="w-full" size="lg">Subscribe Now</Button>
+               <div className="flex justify-center items-center gap-4">
+                    <AirtelMoneyLogo />
+                    <MpesaLogo />
+                    <TigoPesaLogo />
+                </div>
+                <p className="text-xs text-muted-foreground">Payments are processed securely.</p>
             </CardFooter>
           </Card>
         </TabsContent>
@@ -86,8 +98,14 @@ export default function PricingPage() {
                     </li>
                 </ul>
             </CardContent>
-            <CardFooter>
+            <CardFooter className="flex-col gap-4">
               <Button className="w-full" size="lg">Pay on the Spot</Button>
+               <div className="flex justify-center items-center gap-4">
+                    <AirtelMoneyLogo />
+                    <MpesaLogo />
+                    <TigoPesaLogo />
+                </div>
+                <p className="text-xs text-muted-foreground">Payments are processed securely.</p>
             </CardFooter>
           </Card>
         </TabsContent>
