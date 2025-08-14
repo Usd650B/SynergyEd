@@ -14,7 +14,9 @@ export const metadata = {
 };
 
 const mockHistory: { id: number, title: string }[] = [
-  // Mock data removed, will be replaced with real data
+  { id: 1, title: 'Quantum Physics Explained' },
+  { id: 2, title: 'The French Revolution' },
+  { id: 3, title: 'Calculus Derivatives' },
 ];
 
 
