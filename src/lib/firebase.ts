@@ -5,13 +5,12 @@ import { initializeApp } from "firebase/app";
 
 // Your web app's Firebase configuration
 const firebaseConfig = {
-  "projectId": "synergyed-twdd0",
-  "appId": "1:120135692234:web:4751b1c2dc37e7aa542933",
-  "storageBucket": "synergyed-twdd0.firebasestorage.app",
-  "apiKey": "AIzaSyAQEA7lwjl5SHnryfrEOTRTXQQkKlSpY60",
-  "authDomain": "synergyed-twdd0.firebaseapp.com",
-  "measurementId": "",
-  "messagingSenderId": "120135692234"
+  apiKey: process.env.NEXT_PUBLIC_FIREBASE_API_KEY,
+  authDomain: process.env.NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN,
+  projectId: process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID,
+  storageBucket: process.env.NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET,
+  messagingSenderId: process.env.NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID,
+  appId: process.env.NEXT_PUBLIC_FIREBASE_APP_ID,
 };
 
 // Initialize Firebase
