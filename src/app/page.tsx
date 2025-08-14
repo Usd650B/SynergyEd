@@ -1,53 +1,25 @@
 
 'use client';
 
-import { useState, useRef, useEffect, use } from 'react';
-import { useSearchParams, useRouter } from 'next/navigation';
-import { answerQuestion } from '@/ai/flows/q-and-a';
-import { Card, CardContent } from "@/components/ui/card";
-import { ArrowUp, Paperclip, Loader2, User, Bot, Sparkles, Share2, Copy, Check } from "lucide-react";
-import Logo from "@/components/logo";
-import { Button } from "@/components/ui/button";
-import { Textarea } from '@/components/ui/textarea';
-import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
-import Link from 'next/link';
-import { useToast } from '@/hooks/use-toast';
-import { useChatHistory } from '@/context/ChatHistoryContext';
+import { Suspense } from 'react';
+import dynamic from 'next/dynamic';
 
-type Message = {
-  role: 'user' | 'assistant';
-  content: string;
-};
-
-type State = {
-  messages: Message[];
-  error: string | null;
-  pending: boolean;
-};
-
-const initialState: State = {
-    messages: [],
-    error: null,
-    pending: false,
-};
+// Dynamically import DashboardContent with no SSR to avoid hydration issues
+const DashboardContent = dynamic(
+  () => import('./DashboardContent'),
+  { 
+    ssr: false,
+    loading: () => <div>Loading dashboard...</div> 
+  }
+);
 
 export default function DashboardPage() {
-  const [state, setState] = useState<State>(initialState);
-  const [file, setFile] = useState<File | null>(null);
-  const fileInputRef = useRef<HTMLInputElement>(null);
-  const [copiedMessageIndex, setCopiedMessageIndex] = useState<number | null>(null);
-  const { toast } = useToast();
-  const searchParams = useSearchParams();
-  const router = useRouter();
-
-  const { history, addHistory, updateHistory, getHistory } = useChatHistory();
-  const chatId = searchParams.get('chatId');
-
-  useEffect(() => {
-    const newChat = searchParams.get('new');
-    if (newChat) {
-      setState(initialState);
-      // remove chatId from url
+  return (
+    <Suspense fallback={<div>Loading...</div>}>
+      <DashboardContent />
+    </Suspense>
+  );
+}
       router.replace('/');
     } else if (chatId) {
       const chat = getHistory(chatId);
