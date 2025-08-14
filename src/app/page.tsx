@@ -138,32 +138,34 @@ export default function DashboardPage() {
       <div className="flex-1 overflow-y-auto p-4">
         {state.messages.length === 0 && !state.pending ? (
           <div className="flex flex-col items-center justify-center h-full text-center">
-             <div className="flex items-center gap-4 mb-6">
-              <Logo />
-              <h1 className="text-5xl font-bold font-headline text-foreground">SynergyEd</h1>
+            <div className="flex-grow flex flex-col justify-center items-center">
+              <div className="flex items-center gap-4 mb-6">
+                <Logo />
+                <h1 className="text-5xl font-bold font-headline text-foreground">SynergyEd</h1>
+              </div>
+              <p className="text-2xl text-muted-foreground">Hello! How can I help you today?</p>
+              <div className="mt-12 grid grid-cols-1 md:grid-cols-3 gap-4 max-w-4xl">
+                <Card>
+                  <CardContent className="p-4">
+                    <h3 className="text-lg font-semibold mb-2">Q&A</h3>
+                    <p className="text-sm text-muted-foreground">Ask any question and get answers.</p>
+                  </CardContent>
+                </Card>
+                <Card>
+                  <CardContent className="p-4">
+                    <h3 className="text-lg font-semibold mb-2">Explain</h3>
+                    <p className="text-sm text-muted-foreground">Get deep or normal explanations.</p>
+                  </CardContent>
+                </Card>
+                <Card>
+                  <CardContent className="p-4">
+                    <h3 className="text-lg font-semibold mb-2">PDF Upload</h3>
+                    <p className="text-sm text-muted-foreground">Get answers from your documents.</p>
+                  </CardContent>
+                </Card>
+              </div>
             </div>
-            <p className="text-2xl text-muted-foreground">Hello! How can I help you today?</p>
-             <div className="mt-12 grid grid-cols-1 md:grid-cols-3 gap-4 max-w-4xl">
-              <Card>
-                <CardContent className="p-4">
-                  <h3 className="text-lg font-semibold mb-2">Q&A</h3>
-                  <p className="text-sm text-muted-foreground">Ask any question and get answers.</p>
-                </CardContent>
-              </Card>
-              <Card>
-                <CardContent className="p-4">
-                  <h3 className="text-lg font-semibold mb-2">Explain</h3>
-                  <p className="text-sm text-muted-foreground">Get deep or normal explanations.</p>
-                </CardContent>
-              </Card>
-              <Card>
-                <CardContent className="p-4">
-                  <h3 className="text-lg font-semibold mb-2">PDF Upload</h3>
-                  <p className="text-sm text-muted-foreground">Get answers from your documents.</p>
-                </CardContent>
-              </Card>
-            </div>
-             <div className="mt-16 text-center">
+            <div className="mt-16 text-center">
               <h2 className="text-lg font-semibold text-foreground mb-4">Powered by trusted companies</h2>
               <div className="flex justify-center items-center gap-8 grayscale opacity-70">
                 <p className="text-2xl font-bold">Firebase</p>
@@ -177,7 +179,7 @@ export default function DashboardPage() {
                  <div className="text-right">
                     <Button variant="outline" asChild>
                         <Link href="/sharing">
-                            <Share2 className="mr-2" />
+                            <Share2 className="mr-2 h-4 w-4" />
                             Share Discussion
                         </Link>
                     </Button>
