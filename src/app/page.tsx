@@ -1,8 +1,15 @@
+
+'use client';
+
+import { useState } from 'react';
+import { answerQuestion, AnswerQuestionOutput } from '@/ai/flows/q-and-a';
 import { Card, CardContent } from "@/components/ui/card";
-import { BookOpen, ClipboardCheck, Users, FileText, ArrowRight, Lightbulb } from "lucide-react";
+import { BookOpen, ClipboardCheck, Users, FileText, ArrowRight, Lightbulb, Search, Loader2 } from "lucide-react";
 import Link from "next/link";
 import Logo from "@/components/logo";
 import { Button } from "@/components/ui/button";
+import { Input } from '@/components/ui/input';
+import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 
 const FirebaseLogo = () => (
   <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -23,7 +30,19 @@ const GeminiLogo = () => (
   </svg>
 )
 
+type State = {
+  result: AnswerQuestionOutput | null;
+  error: string | null;
+  pending: boolean;
+};
+
 export default function DashboardPage() {
+  const [state, setState] = useState<State>({
+    result: null,
+    error: null,
+    pending: false,
+  });
+
   const features = [
     {
       title: "AI Study Plan",
@@ -56,6 +75,26 @@ export default function DashboardPage() {
     { name: "Gemini", logo: <GeminiLogo /> },
   ]
 
+  async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    setState({ result: null, error: null, pending: true });
+
+    const formData = new FormData(event.currentTarget);
+    const query = formData.get('query') as string;
+
+    if (!query) {
+      setState({ result: null, error: 'Question cannot be empty.', pending: false });
+      return;
+    }
+
+    try {
+      const result = await answerQuestion({ query });
+      setState({ result, error: null, pending: false });
+    } catch (e: any) {
+      setState({ result: null, error: e.message || 'An unexpected error occurred.', pending: false });
+    }
+  }
+
   return (
     <div className="flex flex-col h-[calc(100vh-8rem)]">
       <div className="flex-1 flex flex-col items-center justify-center text-center">
@@ -63,10 +102,46 @@ export default function DashboardPage() {
           <Logo />
           <h1 className="text-5xl font-bold font-headline text-foreground">SynergyEd</h1>
         </div>
-        <p className="text-2xl text-muted-foreground">Hello! How can I help you today?</p>
+        <p className="text-2xl text-muted-foreground mb-6">Hello! How can I help you today?</p>
+        
+        <div className="w-full max-w-2xl">
+          <form onSubmit={handleSubmit} className="relative">
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
+            <Input
+              name="query"
+              placeholder="Ask me anything..."
+              className="w-full pl-10 pr-20 h-12 rounded-full text-lg"
+              disabled={state.pending}
+            />
+            <Button
+              type="submit"
+              className="absolute right-2 top-1/2 -translate-y-1/2 h-9 rounded-full px-6"
+              disabled={state.pending}
+            >
+              {state.pending ? <Loader2 className="animate-spin" /> : 'Ask'}
+            </Button>
+          </form>
+
+          {state.error && (
+            <Alert variant="destructive" className="mt-4 text-left">
+              <AlertTitle>Error</AlertTitle>
+              <AlertDescription>{state.error}</AlertDescription>
+            </Alert>
+          )}
+
+          {state.result && (
+            <Card className="mt-6 text-left">
+              <CardContent className="p-6">
+                <pre className="whitespace-pre-wrap font-body text-sm">
+                  {state.result.answer}
+                </pre>
+              </CardContent>
+            </Card>
+          )}
+        </div>
       </div>
 
-      <div className="flex-none pb-8">
+      <div className="flex-none pb-8 mt-12">
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4">
           {features.map((feature) => (
             <Link href={feature.href} key={feature.title} className="block p-4 rounded-lg border bg-card text-card-foreground hover:bg-secondary/50 transition-colors hover:shadow-lg">
