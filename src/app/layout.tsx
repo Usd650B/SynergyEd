@@ -1,3 +1,7 @@
+
+'use client';
+
+import { useState } from 'react';
 import type { Metadata } from 'next';
 import './globals.css';
 import { Toaster } from '@/components/ui/toaster';
@@ -7,20 +11,40 @@ import { MessageSquare, Plus, User, Share2, CreditCard, Users, LogIn, Trash2, Hi
 import { Button } from '@/components/ui/button';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import Logo from '@/components/logo';
+import { ChatHistoryProvider, useChatHistory } from '@/context/ChatHistoryContext';
 
-export const metadata = {
-  title: 'SynergyEd',
-  description: 'AI-Powered Proactive Tutoring',
-};
+function HistoryItems() {
+  const { history, deleteHistory } = useChatHistory();
 
-const mockHistory: { id: number, title: string }[] = [
-  { id: 1, title: 'Quantum Physics Explained' },
-  { id: 2, title: 'The French Revolution' },
-  { id: 3, title: 'Calculus Derivatives' },
-];
+  const handleDelete = (e: React.MouseEvent, id: string) => {
+    e.preventDefault();
+    e.stopPropagation();
+    deleteHistory(id);
+  };
 
+  return (
+    <SidebarMenu>
+      {history.length > 0 ? history.map((item) => (
+        <SidebarMenuItem key={item.id}>
+          <Link href={`/?chatId=${item.id}`} className="w-full">
+            <SidebarMenuButton size="sm" className="h-auto py-1.5 pr-8">
+              <span className="truncate">{item.title}</span>
+            </SidebarMenuButton>
+          </Link>
+          <SidebarMenuAction showOnHover>
+            <Button variant="ghost" size="icon" className="h-6 w-6" onClick={(e) => handleDelete(e, item.id)}>
+              <Trash2 className="h-4 w-4" />
+            </Button>
+          </SidebarMenuAction>
+        </SidebarMenuItem>
+      )) : (
+        <div className="p-2 text-sm text-muted-foreground">No recent chats</div>
+      )}
+    </SidebarMenu>
+  );
+}
 
-export default function RootLayout({
+function AppLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
@@ -58,20 +82,7 @@ export default function RootLayout({
                   <History />
                   <span>Recent</span>
                 </SidebarGroupLabel>
-                <SidebarMenu>
-                  {mockHistory.length > 0 ? mockHistory.map((item) => (
-                    <SidebarMenuItem key={item.id}>
-                      <SidebarMenuButton size="sm" className="h-auto py-1.5 pr-8">
-                        <span className="truncate">{item.title}</span>
-                      </SidebarMenuButton>
-                      <SidebarMenuAction showOnHover>
-                        <Trash2 />
-                      </SidebarMenuAction>
-                    </SidebarMenuItem>
-                  )) : (
-                    <div className="p-2 text-sm text-muted-foreground">No recent chats</div>
-                  )}
-                </SidebarMenu>
+                <HistoryItems />
               </SidebarGroup>
                <SidebarSeparator />
               <SidebarMenu className="p-2">
@@ -174,3 +185,17 @@ export default function RootLayout({
     </html>
   );
 }
+
+
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
+  return (
+    <ChatHistoryProvider>
+      <AppLayout>{children}</AppLayout>
+    </ChatHistoryProvider>
+  );
+}
+

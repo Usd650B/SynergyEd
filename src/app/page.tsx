@@ -1,9 +1,9 @@
 
 'use client';
 
-import { useState, useRef, useEffect } from 'react';
-import { useSearchParams } from 'next/navigation';
-import { answerQuestion, AnswerQuestionOutput } from '@/ai/flows/q-and-a';
+import { useState, useRef, useEffect, use } from 'react';
+import { useSearchParams, useRouter } from 'next/navigation';
+import { answerQuestion } from '@/ai/flows/q-and-a';
 import { Card, CardContent } from "@/components/ui/card";
 import { ArrowUp, Paperclip, Loader2, User, Bot, Sparkles, Share2, Copy, Check } from "lucide-react";
 import Logo from "@/components/logo";
@@ -12,6 +12,7 @@ import { Textarea } from '@/components/ui/textarea';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import Link from 'next/link';
 import { useToast } from '@/hooks/use-toast';
+import { useChatHistory } from '@/context/ChatHistoryContext';
 
 type Message = {
   role: 'user' | 'assistant';
@@ -37,12 +38,26 @@ export default function DashboardPage() {
   const [copiedMessageIndex, setCopiedMessageIndex] = useState<number | null>(null);
   const { toast } = useToast();
   const searchParams = useSearchParams();
+  const router = useRouter();
+
+  const { history, addHistory, updateHistory, getHistory } = useChatHistory();
+  const chatId = searchParams.get('chatId');
 
   useEffect(() => {
-    if (searchParams.has('new')) {
+    const newChat = searchParams.get('new');
+    if (newChat) {
+      setState(initialState);
+      // remove chatId from url
+      router.replace('/');
+    } else if (chatId) {
+      const chat = getHistory(chatId);
+      if (chat) {
+        setState({ ...initialState, messages: chat.messages });
+      }
+    } else {
         setState(initialState);
     }
-  }, [searchParams]);
+  }, [searchParams, getHistory, router]);
 
   const handleFileChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     if (event.target.files) {
@@ -63,22 +78,25 @@ export default function DashboardPage() {
 
   async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    setState(prev => ({ ...prev, error: null, pending: true }));
-
-    const formData = new FormData(event.currentTarget);
+    const form = event.currentTarget;
+    const formData = new FormData(form);
     const query = formData.get('query') as string;
 
-    if (!query) {
-      setState(prev => ({ ...prev, error: 'Question cannot be empty.', pending: false }));
+    if (!query.trim()) {
+      setState(prev => ({ ...prev, error: 'Question cannot be empty.'}));
       return;
     }
-    
-    let userMessage: Message = { role: 'user', content: query };
-    if(file){
-        userMessage = { role: 'user', content: `Based on the file ${file.name}, ${query}` };
-    }
 
-    setState(prev => ({ ...prev, messages: [...prev.messages, userMessage] }));
+    setState(prev => ({ ...prev, error: null, pending: true }));
+
+    let userMessageContent = query;
+    if(file){
+        userMessageContent = `Based on the file ${file.name}, ${query}`;
+    }
+    const userMessage: Message = { role: 'user', content: userMessageContent };
+    
+    const newMessages = [...state.messages, userMessage];
+    setState(prev => ({ ...prev, messages: newMessages }));
 
     let fileContent: string | undefined;
     if (file) {
@@ -93,7 +111,17 @@ export default function DashboardPage() {
     try {
       const result = await answerQuestion({ query, fileContent });
       const assistantMessage: Message = { role: 'assistant', content: result.answer };
-      setState(prev => ({ ...prev, messages: [...prev.messages, assistantMessage], pending: false }));
+      const updatedMessages = [...newMessages, assistantMessage];
+      
+      setState(prev => ({ ...prev, messages: updatedMessages, pending: false }));
+
+      if (chatId) {
+        updateHistory(chatId, updatedMessages);
+      } else {
+        const newChatId = addHistory(query, updatedMessages);
+        router.push(`/?chatId=${newChatId}`);
+      }
+
     } catch (e: any) {
       setState(prev => ({ ...prev, error: e.message || 'An unexpected error occurred.', pending: false }));
     } finally {
@@ -101,7 +129,6 @@ export default function DashboardPage() {
         if(fileInputRef.current) {
             fileInputRef.current.value = '';
         }
-        const form = event.target as HTMLFormElement;
         form.reset();
     }
   }
