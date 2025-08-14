@@ -1,9 +1,9 @@
 import type { Metadata } from 'next';
 import './globals.css';
 import { Toaster } from '@/components/ui/toaster';
-import { SidebarProvider, Sidebar, SidebarHeader, SidebarContent, SidebarMenu, SidebarMenuItem, SidebarMenuButton, SidebarInset, SidebarTrigger, SidebarFooter } from '@/components/ui/sidebar';
+import { SidebarProvider, Sidebar, SidebarHeader, SidebarContent, SidebarMenu, SidebarMenuItem, SidebarMenuButton, SidebarInset, SidebarTrigger, SidebarFooter, SidebarRail } from '@/components/ui/sidebar';
 import Link from 'next/link';
-import { Home, BookOpen, ClipboardCheck, Users, FileText, Sparkles } from 'lucide-react';
+import { MessageSquare, Plus, Settings } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import Logo from '@/components/logo';
@@ -27,48 +27,31 @@ export default function RootLayout({
       </head>
       <body className="font-body antialiased">
         <SidebarProvider>
-          <Sidebar>
-            <SidebarHeader>
-              <div className="flex items-center gap-2">
-                <Logo />
-                <h1 className="text-xl font-headline font-bold text-foreground">SynergyEd</h1>
+          <Sidebar collapsible="icon">
+            <SidebarHeader className="p-0">
+              <div className="flex items-center justify-between p-2">
+                <div className="flex items-center gap-2">
+                  <Logo />
+                  <h1 className="text-xl font-headline font-bold text-foreground">SynergyEd</h1>
+                </div>
               </div>
             </SidebarHeader>
             <SidebarContent>
-              <SidebarMenu>
+              <div className="p-2">
+                <Button className="w-full">
+                  <Plus className="mr-2 h-4 w-4" />
+                  New Chat
+                </Button>
+              </div>
+              <SidebarMenu className="p-2">
                 <SidebarMenuItem>
-                  <SidebarMenuButton asChild tooltip="Dashboard">
-                    <Link href="/"><Home /><span>Dashboard</span></Link>
-                  </SidebarMenuButton>
-                </SidebarMenuItem>
-                <SidebarMenuItem>
-                  <SidebarMenuButton asChild tooltip="Study Plan">
-                    <Link href="/study-plan"><BookOpen /><span>AI Study Plan</span></Link>
-                  </SidebarMenuButton>
-                </SidebarMenuItem>
-                <SidebarMenuItem>
-                  <SidebarMenuButton asChild tooltip="Quiz">
-                    <Link href="/quiz"><ClipboardCheck /><span>Predictive Quizzes</span></Link>
-                  </SidebarMenuButton>
-                </SidebarMenuItem>
-                <SidebarMenuItem>
-                   <SidebarMenuButton asChild tooltip="Study Rooms">
-                    <Link href="/study-rooms"><Users /><span>Study Rooms</span></Link>
-                  </SidebarMenuButton>
-                </SidebarMenuItem>
-                <SidebarMenuItem>
-                  <SidebarMenuButton asChild tooltip="Assignments">
-                    <Link href="/assignments"><FileText /><span>Assignments</span></Link>
+                  <SidebarMenuButton tooltip="Chat History">
+                    <MessageSquare /><span>Sample Chat</span>
                   </SidebarMenuButton>
                 </SidebarMenuItem>
               </SidebarMenu>
             </SidebarContent>
             <SidebarFooter>
-              <div className="p-2">
-                <Button className="w-full bg-gradient-to-r from-purple-500 to-blue-500 text-white shadow-lg hover:shadow-xl transition-shadow">
-                  <Sparkles className="mr-2 h-4 w-4" /> Go Pro
-                </Button>
-              </div>
               <div className="flex items-center gap-3 p-2 border-t">
                 <Avatar>
                   <AvatarImage src="https://placehold.co/40x40.png" alt="User" data-ai-hint="profile picture" />
@@ -80,16 +63,17 @@ export default function RootLayout({
                 </div>
               </div>
             </SidebarFooter>
+             <SidebarRail />
           </Sidebar>
           <SidebarInset>
-            <header className="sticky top-0 z-10 flex h-16 items-center gap-4 border-b bg-background/80 px-4 backdrop-blur-sm md:hidden">
-              <SidebarTrigger />
+            <header className="sticky top-0 z-10 flex h-16 items-center gap-4 border-b bg-background/80 px-4 backdrop-blur-sm">
+              <SidebarTrigger className="md:hidden" />
               <div className="flex items-center gap-2">
                  <Logo />
                 <h1 className="text-xl font-headline font-bold text-foreground">SynergyEd</h1>
               </div>
             </header>
-            <main className="p-4 sm:p-6 lg:p-8">
+            <main className="h-[calc(100vh-4rem)]">
               {children}
             </main>
           </SidebarInset>
